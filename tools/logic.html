@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><pre id="o"></pre>
+<script>
+localStorage.setItem('coachsalle.v2', JSON.stringify({v:2,onboarded:true,profile:{sex:'m',age:30,weight:80,height:178,goal:'perte',days:3,activity:'assis',health:['genou','coeur'],healthOk:false,machineStep:5},logs:[
+ {date:'2026-12-01T10:00:00Z',key:'A',sets:{'shoulder-press':[{w:15,r:12},{w:15,r:12}],'chest-press':[{w:25,r:5},{w:25,r:4}],'leg-press':[{w:50,r:12},{w:50,r:12}],'lat-pulldown':[{w:30,r:9},{w:30,r:8}]}}],rot:1,current:null}));
+</script>
+<script type="module">
+import * as st from '../js/store.js';
+const o=[]; const t=(n,ok,x)=>o.push((ok?'PASS ':'FAIL ')+n+(x?'  → '+x:''));
+const sp=st.suggest('shoulder-press',8,12); t('big jump +5 shoulder press',sp.w===20&&/gros saut/.test(sp.msg),sp.w+' | '+sp.msg);
+const cp=st.suggest('chest-press',8,12); t('down when well under range',cp.w===20&&cp.tag==='down',cp.w+' '+cp.tag);
+const lp=st.suggest('leg-press',10,12); t('plates +5',lp.w===55&&!/gros saut/.test(lp.msg),lp.w);
+const lt=st.suggest('lat-pulldown',10,12); t('8-9 reps keeps weight',lt.w===30&&lt.tag==='',lt.w+' '+lt.tag);
+st.S.profile.machineStep=2.5; t('notch 2.5 shoulder',st.suggest('shoulder-press',8,12).w===17.5); st.S.profile.machineStep=7; t('notch 7 chest start',st.startWeight({...{unit:'kg',step:5,f:{m:.3,f:.15}}})%7===0, st.startWeight({unit:'kg',step:5,f:{m:.3,f:.15}}));
+t('caution knee leg-press',/genou/.test(st.caution('leg-press')),st.caution('leg-press')); t('no caution curl',st.caution('db-curl')==='');
+t('doctor',st.needsDoctor()); t('steps perte 10000',st.stepsGoal()===10000);
+document.getElementById('o').textContent=o.join('\n');
+</script>

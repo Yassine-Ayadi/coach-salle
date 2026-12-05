@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rig preview</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body{margin:0;padding:8px;background:var(--bg);font:12px system-ui}
+  .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .c{background:var(--card);border-radius:8px;padding:4px}
+  .c b{display:block;padding:2px 4px}
+  .rig{width:100%;display:block}
+</style>
+<div class="g" id="g"></div>
+<script type="module">
+  import { ANIM, staticRig } from "../js/rig.js";
+  const g = document.getElementById("g");
+  const times = [0.0, 1.5, 3.0];
+  for (const id of Object.keys(ANIM)) for (const t of times) {
+    g.insertAdjacentHTML("beforeend", `<div class="c"><b>${id} @${t}</b>${staticRig(id, t)}</div>`);
+  }
+</script>

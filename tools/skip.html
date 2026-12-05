@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><pre id="o">running</pre>
+<iframe id="f" src="../index.html?demo=wo" style="width:400px;height:800px"></iframe>
+<script>
+const out=[];const log=s=>{out.push(s);document.getElementById('o').textContent=out.join('\n')};
+const f=document.getElementById('f');
+f.onload=()=>setTimeout(()=>{try{
+ const d=f.contentDocument,q=s=>d.querySelector(s),click=s=>{const e=q(s);if(!e)throw new Error('missing '+s);e.click()};
+ const doEx=()=>{let n=0;const name=q('h1').textContent;while(q('[data-act="set-done"]')&&q('h1').textContent===name&&n<10){click('[data-act="set-done"]');n++;const sk=q('[data-act="rest-skip"]');if(sk)sk.click();}return n};
+ click('[data-act="warm-skip"]');
+ log('1: '+q('h1').textContent); click('[data-act="set-done"]'); click('[data-act="rest-skip"]');
+ click('[data-act="skip-ex"]'); log('after skip (1 set done on ex1): '+q('h1').textContent+' | skip seg='+d.querySelectorAll('.segs i.skip').length);
+ click('[data-act="skip-ex"]'); log('skipped ex2 too, now: '+q('h1').textContent);
+ click('[data-act="ex-list"]'); log('list pills: '+[...d.querySelectorAll('.exitem .pill')].map(p=>p.textContent).join(','));
+ d.querySelector('.exitem[data-jump="0"]').click(); log('jumped back to: '+q('h1').textContent+' | '+q('.setdots').outerHTML.match(/done/g)?.length+' set done kept');
+ click('[data-act="skip-ex"]'); log('skip again → '+q('h1').textContent);
+ let guard=0; while(q('[data-act="set-done"]')&&guard<10){doEx();guard++;}
+ log('review screen: '+q('h1').textContent+' | buttons '+d.querySelectorAll('[data-jump]').length);
+ d.querySelector('[data-jump]').click(); log('doing leftover: '+q('h1').textContent+' set '+q('.label').textContent); doEx();
+ log('then: '+q('h1').textContent); d.querySelector('[data-jump]').click(); doEx();
+ log('end: '+q('h1').textContent);
+ const s=JSON.parse(f.contentWindow.localStorage.getItem('coachsalle.v2')); const L=s.logs.at(-1);
+ log('logged leg-press sets='+L.sets['leg-press'].length+' chest='+L.sets['chest-press'].length+' total ex='+Object.keys(L.sets).length);
+}catch(e){log('ERR '+e.message)}},800);
+</script>

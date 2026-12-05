@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="font:16px monospace;margin:10px"><pre id="o">running</pre>
+<iframe id="f" src="../index.html?demo=wo" style="width:400px;height:800px"></iframe>
+<script>
+const out=[];const log=s=>{out.push(s);document.getElementById('o').textContent=out.join('\n')};
+const f=document.getElementById('f');
+f.onload=()=>setTimeout(()=>{try{
+ const d=f.contentDocument, q=s=>d.querySelector(s), click=s=>{const e=q(s); if(!e) throw new Error('missing '+s); e.click();};
+ const st=()=>JSON.parse(f.contentWindow.localStorage.getItem('coachsalle.v2'));
+ click('[data-act="warm-skip"]'); log('warm skipped, h1='+q('h1').textContent);
+ // bump weight +1 via keyboard-style click (detail 0)
+ const plus=q('[data-inc="w"][data-d="1"]'); plus.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));
+ log('weight now '+q('[data-val="w"]').textContent);
+ click('[data-act="set-done"]'); log('rest shown: '+!!q('.overlay')+' label='+q('#restLabel').textContent);
+ click('[data-act="rest-skip"]'); log('after rest: '+q('.label').textContent);
+ let n=0; while(q('[data-act="set-done"]') && n<40){ click('[data-act="set-done"]'); n++; const sk=q('[data-act="rest-skip"]'); if(sk) sk.click(); }
+ log('sets clicked '+n+', screen h1='+q('h1').textContent);
+ const s=st(); log('logs='+s.logs.length+' current='+s.current+' last sets='+JSON.stringify(s.logs.at(-1).sets['leg-press']));
+ log('rot='+s.rot+' next session h2 after home:'); click('[data-act="home"]'); log(q('.hero h2').textContent);
+ log('OK');
+}catch(e){log('ERR '+e.message)}},800);
+</script>
