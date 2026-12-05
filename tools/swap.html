@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><pre id="o">running</pre>
+<iframe id="f" src="../index.html?demo=wo" style="width:480px;height:1000px;border:0"></iframe>
+<script>
+const out=[];const log=s=>{out.push(s);document.getElementById('o').textContent=out.join('\n')};
+const f=document.getElementById('f');
+f.onload=()=>setTimeout(()=>{try{
+ const d=f.contentDocument,q=s=>d.querySelector(s),click=s=>{const e=q(s);if(!e)throw new Error('missing '+s);e.click()};
+ click('[data-act="warm-skip"]'); click('[data-act="ex-list"]'); click('[data-jump="5"]');
+ log('at: '+q('h1').textContent+' | swap btn: '+!!q('[data-act="swap"]'));
+ click('[data-act="swap"]'); log('options: '+[...d.querySelectorAll('[data-swap]')].map(b=>b.dataset.swap).join(','));
+ click('[data-swap="ab-crunch"]'); log('now: '+q('h1').textContent+' | '+q('.en').textContent+' | '+q('.card b').textContent+' | weight '+q('[data-val="w"]').textContent);
+ log('swap btn hidden after set? '); click('[data-act="set-done"]'); click('[data-act="rest-skip"]'); log(String(!q('[data-act="swap"]')));
+ if(location.hash!=='#shot'){ click('[data-act="quit"]'); click('[data-act="quit-save"]');
+ const s=JSON.parse(f.contentWindow.localStorage.getItem('coachsalle.v2')); log('logged: '+JSON.stringify(s.logs.at(-1).sets['ab-crunch'])+' plank logged: '+!!s.logs.at(-1).sets['plank']);}
+ else { d.querySelector('[data-act="ex-list"]'); }
+}catch(e){log('ERR '+e.message)}},800);
+</script>

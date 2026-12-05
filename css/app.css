@@ -315,3 +315,5 @@ dl.gl dd { margin: 2px 0 0; }
   padding: 6px 12px; border-radius: 8px; background: var(--ink); color: var(--bg); }
 .enl { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .machine-name { display: flex; flex-direction: column; gap: 6px; }
+.swapbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--line); color: var(--ink2); font-weight: 650; font-size: 15px; }
+.swapbtn svg { width: 18px; height: 18px; }

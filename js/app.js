@@ -1,4 +1,4 @@
-import { EX, MUSCLES, SESSIONS, ZONES, PLAN_DAYS, GUIDE_SLIDES, GLOSSARY } from "./data.js";
+import { EX, MUSCLES, SESSIONS, ZONES, ALT, PLAN_DAYS, GUIDE_SLIDES, GLOSSARY } from "./data.js";
 import { S, save, replaceState, freshState, fmt, hasWeight, weightStep, startWeight, lastSets, suggest, isBreakIn, setsFor, nextKey, sessionMinutes, nutrition, dayIndex, startOfWeek, HEALTH, needsDoctor, caution, stepsGoal } from "./store.js";
 import { mountRig } from "./rig.js";
 
@@ -23,6 +23,7 @@ const P = {
   coach: "M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z",
   user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6",
   skip: "M5 5l9 7-9 7zM18 5v14",
+  swap: "M7 7h13l-3-3M17 17H4l3 3",
   list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   water: "M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z",
   moon: "M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z",
@@ -278,6 +279,7 @@ function vWorkout() {
     ${rigBox(it.id)}
     <div class="stack" style="gap:8px"><h1>${ex.name}</h1><div class="row wrap" style="gap:8px">${enTag(ex)}${ex.enAlt ? `<span class="small muted" lang="en">ou ${ex.enAlt}</span>` : ""}</div><div class="chips">${ex.p.map((m) => `<span class="chip hot">${MUSCLES[m]}</span>`).join("")}</div></div>
     ${cautionBox(it.id)}
+    ${!si && swapOptions().length ? `<button class="swapbtn" data-act="swap">${I("swap")} Je ne veux pas faire cet exercice</button>` : ""}
     <details class="how card tight"><summary>Comment faire ?<span class="plus">+</span></summary><p class="ink2 small">${ex.where}</p><ol class="steps">${ex.steps.map((s) => `<li>${s}</li>`).join("")}</ol></details>
     <div class="card">
       <div class="row between"><div><div class="label">Série ${si + 1} sur ${it.n}</div><b style="font-size:19px">Fais ${it.lo} à ${it.hi} ${unit}</b></div>
@@ -387,6 +389,25 @@ function tickRest() {
 }
 
 /* sheets */
+function swapOptions() {
+  const c = S.current, it = c.items[c.idx];
+  const used = new Set(c.items.map((x) => x.id));
+  return (ALT[it.id] || []).filter((id) => !used.has(id));
+}
+function swapSheet() {
+  const c = S.current, it = c.items[c.idx], opts = swapOptions();
+  return `<div class="sheetbg" data-act="sheet-close"><div class="sheet" role="dialog" aria-label="Remplacer l'exercice"><h2>Remplacer « ${EX[it.id].name} »</h2>
+    <p class="ink2 small">Ces exercices travaillent les mêmes muscles. Le changement vaut pour cette séance.</p>
+    <div class="exlist">${opts.map((id) => { const ex = EX[id]; return `<button class="exitem" data-swap="${id}"><div class="rigbox" style="width:72px;flex:none;border-radius:10px"><div data-rig="${id}" data-fps="30"></div></div><div class="grow" style="text-align:left"><b>${ex.name}</b>${enLine(ex)}<div class="small muted">${ex.where}</div></div></button>`; }).join("")}</div>
+    <button class="link" data-act="sheet-close">Garder ${EX[it.id].name.toLowerCase()}</button></div></div>`;
+}
+function swapTo(id) {
+  const c = S.current, it = c.items[c.idx], ex = EX[id];
+  const [lo, hi] = ex.rx || (EX[it.id].rx ? [10, 12] : [it.lo, it.hi]);
+  const sg = suggest(id, lo, hi);
+  Object.assign(it, { id, lo, hi, msg: sg.msg, tag: sg.tag, cur: { w: sg.w, r: sg.r }, sets: [], skipped: false });
+  sheet = null; save(); render(true);
+}
 function listSheet() {
   const c = S.current;
   return `<div class="sheetbg" data-act="sheet-close"><div class="sheet" role="dialog" aria-label="Exercices de la séance"><h2>Exercices de la séance</h2>
@@ -510,6 +531,7 @@ app.addEventListener("click", (e) => {
   if (d.zone) { exZone = d.zone; return render(); }
   if (d.pf) { setPF(d.pf, d.v); return render(); }
   if (d.jump != null) return jumpTo(+d.jump);
+  if (d.swap) return swapTo(d.swap);
   if (d.health) {
     const p = S.profile;
     if (d.health === "none") p.health = [];
@@ -533,6 +555,7 @@ app.addEventListener("click", (e) => {
     case "rest-skip": stopRest(); return render(true);
     case "quit": sheet = quitSheet; return render();
     case "ex-list": sheet = listSheet; return render();
+    case "swap": sheet = swapSheet; return render();
     case "finish": return finishWorkout();
     case "sheet-close": if (e.target === t) { sheet = null; render(); } return;
     case "quit-save": sheet = null; return finishWorkout();

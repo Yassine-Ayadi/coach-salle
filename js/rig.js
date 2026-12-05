@@ -343,6 +343,22 @@ export const ANIM = {
       };
     },
   },
+  "ab-crunch": {
+    cap: ["Enroule le buste en soufflant", "Remonte lentement"], hl: ["abs"], kh: [1, -1], eh: [0.6, 1],
+    keys: [
+      { hip: [100, 142], t: -4, handRel: [9, -4], foot: [140, 184] },
+      { hip: [100, 142], t: 36, handRel: [9, -4], foot: [140, 184] },
+    ],
+    eq(J, u) {
+      const pul = [62, 24];
+      return {
+        mid: stack(26, 40, 24, u) + ln([62, 18], [62, FLOOR], 6, "frame") + ln([84, 150], [84, 96], 9, "pad") + seat(J.hip, 34) +
+          ln(pul, J.ha, 1.5, "cable") + ci(pul, 4, "mach"),
+        legFront: ci(add(J.an, [5, -7]), 6, "padC"),
+        top: ln([J.ha[0] - 7, J.ha[1]], [J.ha[0] + 7, J.ha[1]], 5, "grip"),
+      };
+    },
+  },
   "plank": {
     static: true, cap: ["Corps bien droit, ventre serré", "Respire normalement"], hl: ["abs"], kh: [0, -1], eh: [-1, 1],
     keys: [

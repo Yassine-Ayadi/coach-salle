@@ -100,18 +100,36 @@ export const EX = {
     steps: ["Avant du pied sur la marche, talons dans le vide.", "Monte le plus haut possible.", "Descends les talons le plus bas possible."],
     bad: ["Faire des petits rebonds rapides."],
   },
+  "ab-crunch": {
+    name: "Crunch à la machine", en: "Abdominal Crunch", enAlt: "Ab Crunch, Abdominal", rx: [10, 15],
+    where: "Assis, des poignées au niveau des épaules et les pieds bloqués sous des boudins.",
+    zone: "abs", unit: "kg", rest: 60, inc: 2.5, step: 5, f: { m: 0.25, f: 0.15 }, p: ["abs"], s: ["obliques"],
+    steps: ["Règle le siège : les poignées arrivent au niveau de tes épaules.", "Pieds bloqués sous les boudins, dos contre le dossier.", "Enroule le buste vers l'avant en soufflant, comme pour rapprocher ta poitrine de ton nombril.", "Remonte lentement."],
+    bad: ["Tirer avec les bras : ils tiennent juste les poignées.", "Prendre trop lourd et donner des à-coups."],
+  },
   "plank": {
-    name: "Gainage", en: "Plank", enAlt: "Front Plank", where: "Au sol, sur un tapis.",
+    name: "Gainage", rx: [20, 40], en: "Plank", enAlt: "Front Plank", where: "Au sol, sur un tapis.",
     zone: "abs", unit: "s", rest: 60, inc: 0, step: 5, f: { m: 0, f: 0 }, p: ["abs"], s: ["obliques"],
     steps: ["Avant-bras au sol, coudes sous les épaules.", "Corps bien droit, de la tête aux talons.", "Serre le ventre et les fesses, respire."],
     bad: ["Les fesses trop hautes ou le ventre qui tombe."],
   },
   "dead-bug": {
-    name: "Dead bug", en: "Dead Bug", enAlt: "", where: "Allongé sur le dos, sur un tapis. On compte par côté.",
+    name: "Dead bug", rx: [8, 10], en: "Dead Bug", enAlt: "", where: "Allongé sur le dos, sur un tapis. On compte par côté.",
     zone: "abs", unit: "bw", rest: 60, inc: 0, step: 1, f: { m: 0, f: 0 }, p: ["abs"], s: ["obliques"],
     steps: ["Bras vers le plafond, genoux pliés au-dessus des hanches.", "Colle le bas du dos au sol.", "Allonge un bras et la jambe opposée, lentement.", "Reviens, puis change de côté."],
     bad: ["Le bas du dos qui se décolle."],
   },
+};
+
+// Replacements that work the same muscles (offered in the workout).
+export const ALT = {
+  "plank": ["ab-crunch", "dead-bug"], "dead-bug": ["ab-crunch", "plank"], "ab-crunch": ["plank", "dead-bug"],
+  "leg-press": ["goblet-squat"], "goblet-squat": ["leg-press"], "leg-extension": ["leg-press", "goblet-squat"],
+  "leg-curl": ["rdl"], "rdl": ["leg-curl", "hip-thrust"], "hip-thrust": ["rdl", "leg-press"],
+  "chest-press": ["incline-db-press"], "incline-db-press": ["chest-press"],
+  "lat-pulldown": ["seated-row"], "seated-row": ["lat-pulldown"],
+  "shoulder-press": ["lateral-raise"], "lateral-raise": ["shoulder-press"],
+  "db-curl": [], "pushdown": [], "calf-raise": ["leg-press"],
 };
 
 export const ZONES = [
