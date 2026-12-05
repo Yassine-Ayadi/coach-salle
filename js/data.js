@@ -138,8 +138,9 @@ export const ZONES = [
 
 // [exercise, sets, reps min, reps max]
 export const SESSIONS = {
-  A: { name: "Corps complet A", items: [["leg-press", 3, 10, 12], ["chest-press", 3, 8, 12], ["lat-pulldown", 3, 10, 12], ["leg-curl", 2, 10, 15], ["lateral-raise", 2, 12, 15], ["plank", 3, 20, 40]] },
-  B: { name: "Corps complet B", items: [["goblet-squat", 3, 8, 12], ["seated-row", 3, 10, 12], ["shoulder-press", 3, 8, 12], ["leg-extension", 2, 12, 15], ["db-curl", 2, 10, 12], ["pushdown", 2, 10, 12], ["dead-bug", 2, 8, 10]] },
+  // A and B alternate. One leg exercise in A (gentle start), two in B (front + back of the thigh).
+  A: { name: "Corps complet A", items: [["leg-press", 3, 10, 12], ["chest-press", 3, 8, 12], ["lat-pulldown", 3, 10, 12], ["lateral-raise", 2, 12, 15], ["db-curl", 2, 10, 12], ["ab-crunch", 2, 10, 15]] },
+  B: { name: "Corps complet B", items: [["goblet-squat", 3, 8, 12], ["seated-row", 3, 10, 12], ["shoulder-press", 3, 8, 12], ["leg-curl", 2, 10, 15], ["pushdown", 2, 10, 12], ["dead-bug", 2, 8, 10]] },
   H1: { name: "Haut du corps A", items: [["chest-press", 3, 8, 12], ["lat-pulldown", 3, 10, 12], ["shoulder-press", 3, 8, 12], ["seated-row", 3, 10, 12], ["db-curl", 2, 10, 12], ["pushdown", 2, 10, 12]] },
   L1: { name: "Bas du corps A", items: [["leg-press", 3, 10, 12], ["leg-curl", 3, 10, 15], ["leg-extension", 2, 12, 15], ["calf-raise", 3, 12, 15], ["plank", 3, 20, 40]] },
   H2: { name: "Haut du corps B", items: [["incline-db-press", 3, 8, 12], ["seated-row", 3, 10, 12], ["lat-pulldown", 3, 10, 12], ["lateral-raise", 3, 12, 15], ["pushdown", 2, 10, 12], ["db-curl", 2, 10, 12]] },

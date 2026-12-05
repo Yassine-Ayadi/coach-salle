@@ -1,5 +1,5 @@
 // Offline cache: the whole app is stored on the phone so it works at the gym without network.
-const VERSION = "coach-salle-v5";
+const VERSION = "coach-salle-v6";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/app.js", "js/data.js", "js/store.js", "js/rig.js",
