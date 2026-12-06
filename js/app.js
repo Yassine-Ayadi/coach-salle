@@ -366,7 +366,7 @@ function restView() {
     next = `<div class="next">${rigBox(it.id, false, 30)}<div class="grow" style="text-align:left"><div class="label">${rest.kind === "set" ? `Ensuite : série ${it.sets.length + 1}` : "Exercice suivant"}</div><b>${ex.name}</b>${enLine(ex)}<div class="small muted">${hasWeight(ex) ? `${fmt(it.cur.w)} kg · ` : ""}${it.lo}–${it.hi} ${ex.unit === "s" ? "s" : "répétitions"}</div></div></div>`;
   }
   return `<div class="overlay fade" role="dialog" aria-label="${warm ? "Échauffement" : "Repos"}"><div class="screen" style="text-align:center;gap:22px">
-    <div><div class="label" id="restLabel">${warm ? "Échauffement" : "Repos"}</div><h2 id="restTitle">${warm ? "Pédale tranquillement" : "Respire, bois un peu d'eau"}</h2></div>
+    <div><div class="label" id="restLabel">${warm ? "Échauffement" : "Repos"}</div><h2 id="restTitle">${warm ? "Marche ou pédale tranquillement" : "Respire, bois un peu d'eau"}</h2></div>
     <div class="ringwrap"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54" stroke-width="9"/><circle class="fg" id="restRing" cx="60" cy="60" r="54" stroke-width="9" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>
       <div class="mid"><div><b id="restT">0:00</b><div class="small muted" id="restSub">restantes</div></div></div></div>
     <div class="row" style="justify-content:center"><button class="btn soft sm" data-act="rest-plus">+15 s</button><button class="btn sm" data-act="rest-skip" id="restGo">${warm ? "Terminer" : "Passer"} ${I("skip")}</button></div>
